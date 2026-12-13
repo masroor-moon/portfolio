@@ -214,7 +214,9 @@
               <td>Operating Systems</td>
               <td>Linux commands</td>
               <td>Practiced in coursework</td>
-              <td>OS Lab Tasks</td>
+              <td>
+                <a href="#linux-log-analysis">Linux Log Analysis Project</a>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -259,14 +261,73 @@
       <section id="projects">
         <h2>Projects</h2>
 
-        <article>
+        <article id="linux-log-analysis">
           <h3>Linux Log Analysis</h3>
-          <p>Status: In progress</p>
+          <p>Status: Completed</p>
           <p>
-            Reading login records on my own Ubuntu virtual machine to find
-            failed login attempts.
+            Analysis of Linux authentication logs to identify security-related
+            events.
           </p>
-          <p>Tools: Linux, grep</p>
+          <p>Tools: Ubuntu, VMware, grep, tail, wc</p>
+
+          <img
+            src="images/linux-log-analysis/05-event-count.png"
+            alt="Linux authentication event counting results"
+            width="300"
+          />
+
+          <details>
+            <summary>View Case Study</summary>
+
+            <h4>Problem Statement</h4>
+            <p>
+              Manually reading large log files makes it difficult to identify
+              important security events.
+            </p>
+
+            <h4>Objective</h4>
+            <p>To identify, filter and count Linux authentication records.</p>
+
+            <h4>Implementation</h4>
+            <p>
+              I analyzed authentication logs on my Ubuntu virtual machine using
+              Linux terminal commands.
+            </p>
+
+            <h4>Results</h4>
+            <ul>
+              <li>Failed authentication records: 1</li>
+              <li>Opened session records: 18</li>
+            </ul>
+
+            <h4>Challenges</h4>
+            <p>
+              Initially, no failed authentication records appeared. I performed
+              a controlled test to verify event detection.
+            </p>
+
+            <h4>Limitations</h4>
+            <p>
+              The analysis covered one virtual machine. Opened sessions do not
+              necessarily represent unique successful logins.
+            </p>
+
+            <h4>Lessons Learned</h4>
+            <p>
+              I learned how to read, filter and count authentication records for
+              security monitoring.
+            </p>
+
+            <h4>Project Report and Evidence</h4>
+
+            <a
+              href="https://github.com/masroor-moon/portfolio/blob/main/reports/linux-log-analysis.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Full Project Report
+            </a>
+          </details>
         </article>
 
         <article>
