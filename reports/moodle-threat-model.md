@@ -96,4 +96,32 @@ All threats remain open because the security measures are proposed rather than i
 - No live application was tested.
 - The identified threats are potential risks, not confirmed vulnerabilities.
 - Severity ratings are preliminary assessments.
-- Proposed security controls were not
+-- Proposed security controls were not implemented.
+- The analysis does not cover every possible security risk.
+
+## 12. Lessons Learned
+
+I learned threat modeling, data flow analysis, trust
+boundaries and STRIDE risk classification.
+
+## 13. Future Improvements
+
+- Create a more detailed system architecture.
+- Learn formal risk assessment techniques.
+- Expand threat analysis to other components.
+
+## 14. Project Evidence
+
+- [Data Flow Diagram](../images/moodle-threat-model/moodle-threat-model.png)
+- [JSON Model](../models/moodle-threat-model.json)
+- [PDF Report](moodle-threat-dragon-report.pdf)
+
+## 15. References
+
+- [Moodle Documentation](https://docs.moodle.org/)
+- [OWASP Threat Dragon](https://owasp.org/www-project-threat-dragon/)
+
+## 16. Conclusion
+
+This project demonstrated the importance of threat
+modeling in defensive cybersecurity.
