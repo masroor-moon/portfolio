@@ -330,13 +330,93 @@
           </details>
         </article>
 
-        <article>
-          <h3>Threat Model</h3>
+        <article id="moodle-threat-model">
+          <h3>Moodle LMS Threat Model</h3>
+          <p>Status: Completed</p>
           <p>
-            A threat model of a small web application, listing possible attacks
-            and how to defend against them.
+            Security risk analysis of Moodle LMS using the STRIDE methodology.
           </p>
-          <p>Status: Planned</p>
+          <p>Tools: OWASP Threat Dragon, STRIDE</p>
+
+          <img
+            src="images/moodle-threat-model/moodle-threat-model.png"
+            alt="Moodle LMS Data Flow Diagram"
+            width="300"
+          />
+
+          <details>
+            <summary>View Case Study</summary>
+
+            <h4>Problem Statement</h4>
+            <p>
+              Learning management systems require protection against potential
+              security risks.
+            </p>
+
+            <h4>Objective</h4>
+            <p>
+              To identify potential security threats and propose suitable
+              security measures.
+            </p>
+
+            <h4>Implementation</h4>
+            <p>
+              I created a Data Flow Diagram, defined a trust boundary and
+              performed STRIDE threat analysis using OWASP Threat Dragon.
+            </p>
+
+            <h4>Results</h4>
+            <ul>
+              <li>Total potential threats: 6</li>
+              <li>High severity: 5</li>
+              <li>Medium severity: 1</li>
+              <li>Proposed mitigations: 6</li>
+              <li>Open threats: 6</li>
+            </ul>
+
+            <h4>Challenges</h4>
+            <p>
+              Connecting diagram components and selecting appropriate STRIDE
+              categories.
+            </p>
+
+            <h4>Limitations</h4>
+            <p>
+              No live application was tested. The identified risks are potential
+              threats, not confirmed vulnerabilities. Proposed mitigations were
+              not implemented or verified.
+            </p>
+
+            <h4>Lessons Learned</h4>
+            <p>
+              I learned threat modeling, data flow analysis, trust boundaries
+              and security risk classification.
+            </p>
+
+            <h4>Project Report and Evidence</h4>
+
+            <a
+              href="https://github.com/masroor-moon/portfolio/blob/main/reports/moodle-threat-model.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Full Project Report
+            </a>
+            <br />
+
+            <a
+              href="reports/moodle-threat-dragon-report.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Threat Dragon Report
+            </a>
+            <br />
+
+            <a href="models/moodle-threat-model.json" download>
+              Download Threat Model
+            </a>
+          </details>
         </article>
 
         <article>
