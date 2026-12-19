@@ -35,7 +35,7 @@ cybersecurity projects, learning experiences and career roadmap.
 - Career development roadmap
 - Downloadable PDF resume
 - Learning journal
-- Contact form validation
+- Contact form validation and email notifications through Netlify Forms
 - Dark and light mode
 - Theme preferences saved using localStorage
 - Responsive navigation menu
@@ -86,7 +86,7 @@ Tools: Google Jigsaw Phishing Quiz and Google Chrome.
 3. Open index.html using the Live Server extension.
 4. View the website in your browser.
 
-No backend, database or additional dependencies are required.
+No custom backend, database or additional dependencies are required to view the website locally. Real contact submissions require the deployed Netlify site.
 
 ## Testing
 
@@ -108,22 +108,17 @@ Initial Lighthouse results:
 | SEO            | 91/100 |
 
 The initial audit was performed using a local HTTP server.
-Final deployment testing will be performed using HTTPS.
+The live site was checked over HTTPS on 19 December 2026: images, theme switching and persistence, project filters, search/reset, a case study, blank and invalid-email validation, and the custom 404 page worked. A test submission was confirmed by the student through email receipt. The scores above are the local baseline, not a production Lighthouse audit.
 
 ## Contact Form
 
-The contact form demonstrates client-side form validation.
-It does not send or store messages.
-
-Visitors can use the professional email link provided in the
-Contact section.
+The contact form validates required fields in JavaScript and sends valid submissions to Netlify Forms. Netlify stores submissions and sends notifications to the configured email address. Successful submissions were tested by the student. Visitors should avoid including sensitive or confidential information.
 
 ## Deployment
 
-The website is currently prepared for deployment.
+Live website: https://mmasroor.netlify.app/
 
-The final live website URL will be added after deployment
-and verification.
+Hosted on Netlify, connected to the GitHub main branch for automatic deployment.
 
 ## Learning Outcomes
 
@@ -140,8 +135,7 @@ Through this portfolio project, I practiced:
 
 ## Acknowledgements
 
-AI-assisted guidance was used during development, including
-code suggestions, debugging and documentation support.
+AI assistance was used for code generation and suggestions, design iterations, debugging, testing support and documentation. The student selected the career pathway, supplied personal and project evidence, reviewed the website, managed Git commits and deployment, and performed manual checks.
 
 External learning resources are acknowledged in the relevant
 portfolio sections and supporting project reports.
@@ -149,3 +143,4 @@ portfolio sections and supporting project reports.
 ## Copyright
 
 Copyright 2026 Muhammad Masroor Ud Din.
+
