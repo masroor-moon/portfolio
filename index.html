@@ -8,13 +8,28 @@
   </head>
 
   <body>
-    <header>
+    <header id="site-header">
       <div class="portfolio-brand">
         <strong>MASROOR</strong>
         <span>CYBERSECURITY PORTFOLIO</span>
       </div>
 
-      <nav aria-label="Main Navigation">
+      <div class="header-controls" id="header-controls" hidden>
+        <button
+          type="button"
+          id="menu-toggle"
+          aria-controls="site-navigation"
+          aria-expanded="false"
+        >
+          Menu
+        </button>
+
+        <button type="button" id="theme-toggle" aria-pressed="false">
+          Dark mode
+        </button>
+      </div>
+
+      <nav id="site-navigation" aria-label="Main Navigation">
         <ul>
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
@@ -31,6 +46,8 @@
     </header>
 
     <main>
+      <!-- Home Section -->
+
       <section id="home">
         <img
           src="images/profile.jpg"
@@ -68,6 +85,8 @@
         <a href="#resume">View My Resume</a>
       </section>
 
+      <!-- About Section -->
+
       <section id="about">
         <h2>About Me</h2>
 
@@ -92,6 +111,8 @@
           <li>Teamwork and communication</li>
         </ul>
       </section>
+
+      <!-- Career Pathway Section -->
 
       <section id="pathway">
         <h2>Career Pathway</h2>
@@ -217,6 +238,8 @@
         </ul>
       </section>
 
+      <!-- Skills Section -->
+
       <section id="skills">
         <h2>Skills</h2>
 
@@ -255,7 +278,7 @@
               <td>Linux Commands and Log Analysis</td>
               <td>Applied in a guided project</td>
               <td>
-                <a href="#linux-log-analysis"> Linux Log Analysis Project </a>
+                <a href="#linux-log-analysis">Linux Log Analysis Project</a>
               </td>
             </tr>
 
@@ -264,7 +287,7 @@
               <td>Threat Modeling</td>
               <td>Applied in a guided project</td>
               <td>
-                <a href="#moodle-threat-model"> Moodle LMS Threat Model </a>
+                <a href="#moodle-threat-model">Moodle LMS Threat Model</a>
               </td>
             </tr>
 
@@ -273,9 +296,9 @@
               <td>Phishing Email Analysis</td>
               <td>Applied in a guided project</td>
               <td>
-                <a href="#phishing-email-analysis">
-                  Phishing Email Analysis Project
-                </a>
+                <a href="#phishing-email-analysis"
+                  >Phishing Email Analysis Project</a
+                >
               </td>
             </tr>
 
@@ -317,6 +340,8 @@
           <li>Cloud Security</li>
         </ul>
       </section>
+
+      <!-- Education Section -->
 
       <section id="education">
         <h2>Education and Learning Achievements</h2>
@@ -375,10 +400,50 @@
         <a href="#projects">View Practical Learning Evidence</a>
       </section>
 
+      <!-- Projects Section -->
+
       <section id="projects">
         <h2>Projects</h2>
 
-        <article id="linux-log-analysis">
+        <div class="project-filters" id="project-filters" hidden>
+          <div class="filter-field">
+            <label for="project-category">Category</label>
+
+            <select id="project-category">
+              <option value="all">All projects</option>
+              <option value="linux">Linux &amp; Log Analysis</option>
+              <option value="threat-modeling">Threat Modeling</option>
+              <option value="phishing">Phishing Analysis</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="project-search">Search projects</label>
+
+            <input
+              type="search"
+              id="project-search"
+              placeholder="Enter a keyword"
+            />
+          </div>
+
+          <button type="button" id="reset-filters">Reset filters</button>
+
+          <p id="project-count" role="status">Showing all 3 projects.</p>
+        </div>
+
+        <p id="no-projects" hidden>
+          No projects match your search. Try another keyword or reset the
+          filters.
+        </p>
+
+        <!-- Project 1 -->
+
+        <article
+          id="linux-log-analysis"
+          class="project-card"
+          data-category="linux"
+        >
           <h3>Linux Log Analysis</h3>
 
           <p>Status: Completed</p>
@@ -479,7 +544,13 @@
           </details>
         </article>
 
-        <article id="moodle-threat-model">
+        <!-- Project 2 -->
+
+        <article
+          id="moodle-threat-model"
+          class="project-card"
+          data-category="threat-modeling"
+        >
           <h3>Moodle LMS Threat Model</h3>
 
           <p>Status: Completed</p>
@@ -602,7 +673,13 @@
           </details>
         </article>
 
-        <article id="phishing-email-analysis">
+        <!-- Project 3 -->
+
+        <article
+          id="phishing-email-analysis"
+          class="project-card"
+          data-category="phishing"
+        >
           <h3>Phishing Email Analysis</h3>
 
           <p>Status: Completed</p>
@@ -713,6 +790,8 @@
           </details>
         </article>
       </section>
+
+      <!-- Career Roadmap Section -->
 
       <section id="roadmap">
         <h2>Career Roadmap</h2>
@@ -839,6 +918,8 @@
         </ul>
       </section>
 
+      <!-- Resume Section -->
+
       <section id="resume">
         <h2>Resume and Professional Profiles</h2>
 
@@ -862,6 +943,8 @@
           GitHub Profile
         </a>
       </section>
+
+      <!-- Learning Journal Section -->
 
       <section id="journal">
         <h2>Learning Journal</h2>
@@ -986,6 +1069,8 @@
         </article>
       </section>
 
+      <!-- Contact Section -->
+
       <section id="contact">
         <h2>Contact</h2>
 
@@ -994,45 +1079,80 @@
           <a href="mailto:f2024266195@umt.edu.pk"> f2024266195@umt.edu.pk </a>
         </p>
 
-        <form>
+        <form id="contact-form" aria-describedby="form-note">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" required />
+
+          <input
+            type="text"
+            id="name"
+            name="name"
+            aria-describedby="name-error"
+            required
+          />
+
+          <p class="field-error" id="name-error" hidden></p>
 
           <br /><br />
 
           <label for="email">Email</label>
-          <input type="email" id="email" name="email" required />
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            aria-describedby="email-error"
+            required
+          />
+
+          <p class="field-error" id="email-error" hidden></p>
 
           <br /><br />
 
           <label for="subject">Subject</label>
-          <input type="text" id="subject" name="subject" required />
+
+          <input
+            type="text"
+            id="subject"
+            name="subject"
+            aria-describedby="subject-error"
+            required
+          />
+
+          <p class="field-error" id="subject-error" hidden></p>
 
           <br /><br />
 
           <label for="message">Message</label>
+
           <textarea
             id="message"
             name="message"
+            aria-describedby="message-error"
             rows="5"
             cols="50"
             required
           ></textarea>
 
+          <p class="field-error" id="message-error" hidden></p>
+
           <br /><br />
 
-          <button type="button">Submit</button>
+          <button type="button" id="contact-submit" disabled>Submit</button>
+
+          <p id="form-feedback" role="status" aria-live="polite" hidden></p>
         </form>
 
         <p>
-          <small>
-            This is a demonstration form. Submission is currently disabled and
-            messages are not sent from this page. Please use the email address
-            above to contact me.
+          <small id="form-note">
+            This demonstration form checks your input in your browser. It does
+            not send or store messages. Please use the email address above to
+            contact me.
           </small>
         </p>
       </section>
     </main>
+
+    <!-- Footer -->
 
     <footer>
       <p>&copy; 2026 Muhammad Masroor Ud Din</p>
@@ -1047,5 +1167,9 @@
 
       <a href="#home">Back to Top</a>
     </footer>
+
+    <a id="back-to-top" href="#home" hidden>Back to Top</a>
+
+    <script src="script.js"></script>
   </body>
 </html>
