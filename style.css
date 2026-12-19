@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -100,6 +104,10 @@ header {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
+.portfolio-brand {
+  display: none;
+}
+
 nav {
   max-width: 1100px;
   margin: auto;
@@ -141,20 +149,6 @@ nav a:hover {
   text-align: center;
   padding: 45px 30px;
   border: 1px solid #334155;
-}
-
-.monogram {
-  width: 90px;
-  height: 90px;
-  line-height: 86px;
-  margin: 0 auto 20px;
-  color: #2dd4bf;
-  background-color: #1e293b;
-  border: 2px solid #2dd4bf;
-  border-radius: 50%;
-  font-size: 32px;
-  font-weight: bold;
-  text-align: center;
 }
 
 #home h1 {
@@ -232,11 +226,29 @@ nav a:hover {
   display: none;
 }
 
+/* Profile Picture */
+
+.profile-picture {
+  display: block;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #2dd4bf;
+  padding: 4px;
+  margin: 0 auto 25px;
+  box-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
+  transition: transform 0.3s;
+}
+
+.profile-picture:hover {
+  transform: scale(1.05);
+}
+
 /* About Me */
 
 #about p {
   max-width: 760px;
-  font-size: 16px;
 }
 
 #about ul {
@@ -263,9 +275,11 @@ nav a:hover {
 
 /* Career Pathway */
 
-#pathway h3 {
+#pathway h3,
+#skills h3,
+#education h3,
+#roadmap h3 {
   color: #0f766e;
-  margin-top: 25px;
 }
 
 #pathway p {
@@ -317,18 +331,10 @@ tr:hover td {
   background-color: #c4d5da;
 }
 
-td a {
-  color: #0f766e;
-  font-weight: bold;
-}
-
 /* Skills Section */
 
-#skills h3 {
-  color: #0f766e;
-}
-
-#skills li {
+#skills li,
+#roadmap li {
   padding: 5px;
 }
 
@@ -361,10 +367,6 @@ td a {
 #education article p {
   margin: 4px 0;
   color: #334155;
-}
-
-#education h3 {
-  color: #0f766e;
 }
 
 /* Projects Section */
@@ -403,8 +405,6 @@ td a {
 #projects img {
   display: block;
   width: 420px;
-  max-width: 100%;
-  height: auto;
   border: 2px solid #64748b;
   border-radius: 6px;
   margin: 18px auto;
@@ -463,15 +463,6 @@ details a:hover {
 }
 
 /* Career Roadmap */
-
-#roadmap h3 {
-  color: #0f766e;
-  margin-top: 25px;
-}
-
-#roadmap li {
-  padding: 5px;
-}
 
 #roadmap table td:first-child {
   color: #0f172a;
@@ -658,6 +649,104 @@ footer a:hover {
   color: #e2e8f0;
 }
 
+/* Desktop Responsive Design */
+
+@media screen and (min-width: 1024px) {
+  main {
+    max-width: none;
+    width: 100%;
+    padding: 0 35px;
+  }
+
+  header {
+    padding: 8px 5%;
+  }
+
+  .portfolio-brand {
+    display: inline-block;
+    width: 22%;
+    vertical-align: middle;
+    border-left: 4px solid #2dd4bf;
+    padding-left: 15px;
+    color: #f1f5f9;
+  }
+
+  .portfolio-brand strong {
+    display: block;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+  }
+
+  .portfolio-brand span {
+    display: block;
+    font-size: 10px;
+    line-height: 1.3;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+    color: #cbd5e1;
+  }
+
+  header nav {
+    display: inline-block;
+    width: 76%;
+    max-width: none;
+    vertical-align: middle;
+    text-align: right;
+  }
+
+  header nav ul {
+    text-align: right;
+  }
+
+  nav a {
+    padding: 8px 6px;
+  }
+
+  #home {
+    text-align: left;
+    padding: 65px 6%;
+    overflow: hidden;
+  }
+
+  #home .profile-picture {
+    float: right;
+    width: 320px;
+    height: 320px;
+    border-radius: 12px;
+    margin: 15px 0 20px 40px;
+  }
+
+  #home h1 {
+    font-size: 42px;
+    margin-top: 0;
+  }
+
+  #home p {
+    margin: 12px 0;
+  }
+
+  #contact form {
+    max-width: 450px;
+    margin: 20px 0;
+    padding: 18px;
+  }
+
+  #contact input,
+  #contact textarea {
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+
+  #contact textarea {
+    height: 100px;
+  }
+
+  #contact button {
+    padding: 9px;
+  }
+}
+
 /* Tablet Responsive Design */
 
 @media screen and (max-width: 768px) {
@@ -763,13 +852,6 @@ footer a:hover {
     font-size: 18px;
   }
 
-  .monogram {
-    width: 75px;
-    height: 75px;
-    line-height: 71px;
-    font-size: 27px;
-  }
-
   #projects article,
   #journal article {
     padding: 14px;
@@ -792,23 +874,4 @@ footer a:hover {
     padding: 8px;
     font-size: 12px;
   }
-}
-
-/* Profile Picture */
-
-.profile-picture {
-  display: block;
-  width: 160px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 50%;
-  border: 4px solid #2dd4bf;
-  padding: 4px;
-  margin: 0 auto 25px;
-  box-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
-  transition: transform 0.3s;
-}
-
-.profile-picture:hover {
-  transform: scale(1.05);
 }
