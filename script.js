@@ -258,3 +258,49 @@ for (let i = 0; i < fields.length; i++) {
 form.noValidate = true;
 submitButton.type = "submit";
 submitButton.disabled = false;
+// Active Navigation and Back to Top
+
+const sections = document.getElementsByTagName("section");
+const backToTop = document.getElementById("back-to-top");
+
+function updateActiveNavigation() {
+
+  let currentSection = sections[0].id;
+  let position = header.offsetHeight + 160;
+
+  for (let i = 0; i < sections.length; i++) {
+    if (sections[i].getBoundingClientRect().top <= position) {
+      currentSection = sections[i].id;
+    }
+  }
+
+  if (
+    window.scrollY > 0 &&
+    window.scrollY + window.innerHeight >=
+    document.documentElement.scrollHeight - 5
+  ) {
+    currentSection = sections[sections.length - 1].id;
+  }
+
+  for (let i = 0; i < navLinks.length; i++) {
+
+    if (navLinks[i].getAttribute("href") === "#" + currentSection) {
+
+      navLinks[i].classList.add("active-link");
+      navLinks[i].setAttribute("aria-current", "location");
+
+    } else {
+
+      navLinks[i].classList.remove("active-link");
+      navLinks[i].removeAttribute("aria-current");
+
+    }
+  }
+
+  backToTop.hidden = window.scrollY < 400;
+}
+
+window.addEventListener("scroll", updateActiveNavigation);
+window.addEventListener("resize", updateActiveNavigation);
+
+updateActiveNavigation();
