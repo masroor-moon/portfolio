@@ -162,3 +162,99 @@ document.getElementById("project-filters").hidden = false;
 
 filterProjects();
 revealLinkedProject();
+
+// Contact Form Validation
+
+const form = document.getElementById("contact-form");
+const submitButton = document.getElementById("contact-submit");
+const feedback = document.getElementById("form-feedback");
+
+const fields = [
+  {
+    id: "name",
+    message: "Please enter your name."
+  },
+  {
+    id: "email",
+    message: "Please enter your email address."
+  },
+  {
+    id: "subject",
+    message: "Please enter a subject."
+  },
+  {
+    id: "message",
+    message: "Please enter a message."
+  }
+];
+
+function showFieldError(input, message) {
+  let error = document.getElementById(input.id + "-error");
+
+  error.textContent = message;
+  error.hidden = message === "";
+
+  if (message === "") {
+    input.removeAttribute("aria-invalid");
+  } else {
+    input.setAttribute("aria-invalid", "true");
+  }
+}
+
+function validateField(field) {
+  let input = document.getElementById(field.id);
+  let message = "";
+
+  if (input.value.trim() === "") {
+    message = field.message;
+  } else if (field.id === "email" && input.validity.typeMismatch) {
+    message = "Please enter a valid email address.";
+  }
+
+  showFieldError(input, message);
+
+  return message === "";
+}
+
+function validateForm(event) {
+  event.preventDefault();
+
+  let firstInvalidField = null;
+
+  for (let i = 0; i < fields.length; i++) {
+    if (!validateField(fields[i]) && firstInvalidField === null) {
+      firstInvalidField = document.getElementById(fields[i].id);
+    }
+  }
+
+  feedback.hidden = false;
+
+  if (firstInvalidField !== null) {
+    feedback.className = "form-error";
+    feedback.textContent = "Please correct the highlighted fields.";
+    firstInvalidField.focus();
+  } else {
+    feedback.className = "form-success";
+    feedback.textContent =
+      "All fields are valid. This is a demonstration form; no message was sent.";
+  }
+}
+
+form.addEventListener("submit", validateForm);
+
+for (let i = 0; i < fields.length; i++) {
+  let field = fields[i];
+  let input = document.getElementById(field.id);
+
+  input.addEventListener("input", function () {
+    if (input.getAttribute("aria-invalid") === "true") {
+      validateField(field);
+    }
+
+    feedback.hidden = true;
+  });
+}
+
+form.noValidate = true;
+submitButton.type = "submit";
+submitButton.disabled = false;
