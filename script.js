@@ -163,7 +163,7 @@ document.getElementById("project-filters").hidden = false;
 filterProjects();
 revealLinkedProject();
 
-// Contact Form Validation
+// Contact Form Validation and Submission
 
 const form = document.getElementById("contact-form");
 const submitButton = document.getElementById("contact-submit");
@@ -207,7 +207,10 @@ function validateField(field) {
 
   if (input.value.trim() === "") {
     message = field.message;
-  } else if (field.id === "email" && input.validity.typeMismatch) {
+  } else if (
+    field.id === "email" &&
+    input.validity.typeMismatch
+  ) {
     message = "Please enter a valid email address.";
   }
 
@@ -216,8 +219,12 @@ function validateField(field) {
   return message === "";
 }
 
-function validateForm(event) {
+async function validateForm(event) {
   event.preventDefault();
+
+  if (submitButton.disabled) {
+    return;
+  }
 
   let firstInvalidField = null;
 
@@ -233,10 +240,49 @@ function validateForm(event) {
     feedback.className = "form-error";
     feedback.textContent = "Please correct the highlighted fields.";
     firstInvalidField.focus();
-  } else {
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Sending...";
+  feedback.hidden = true;
+
+  try {
+    const formData = new FormData(form);
+
+    const response = await fetch("/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: new URLSearchParams(formData).toString()
+    });
+
+    if (!response.ok) {
+      throw new Error("Submission failed.");
+    }
+
     feedback.className = "form-success";
     feedback.textContent =
-      "All fields are valid. This is a demonstration form; no message was sent.";
+      "Thank you! Your message has been submitted successfully.";
+
+    feedback.hidden = false;
+
+    form.reset();
+
+  } catch (error) {
+
+    feedback.className = "form-error";
+    feedback.textContent =
+      "Unable to send your message. Please try again.";
+
+    feedback.hidden = false;
+
+  } finally {
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit";
+
   }
 }
 
@@ -258,8 +304,6 @@ for (let i = 0; i < fields.length; i++) {
 form.noValidate = true;
 submitButton.type = "submit";
 submitButton.disabled = false;
-// Active Navigation and Back to Top
-
 const sections = document.getElementsByTagName("section");
 const backToTop = document.getElementById("back-to-top");
 

@@ -1101,10 +1101,26 @@
 
         <p>
           Email:
-          <a href="mailto:f2024266195@umt.edu.pk">f2024266195@umt.edu.pk</a>
+          <a href="mailto:f2024266195@umt.edu.pk"> f2024266195@umt.edu.pk </a>
         </p>
 
-        <form id="contact-form" aria-describedby="form-note">
+        <form
+          id="contact-form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          aria-describedby="form-note"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+
+          <p hidden>
+            <label>
+              Leave this empty:
+              <input name="bot-field" />
+            </label>
+          </p>
+
           <label for="name">Name</label>
 
           <input
@@ -1171,9 +1187,9 @@
 
         <p>
           <small id="form-note">
-            This demonstration form checks your input in your browser. It does
-            not send or store messages. Please use the email address above to
-            contact me.
+            Your information is processed through Netlify Forms to respond to
+            your inquiry. Please do not include sensitive or confidential
+            information.
           </small>
         </p>
       </section>
