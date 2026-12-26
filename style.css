@@ -1347,3 +1347,8 @@ body.dark-mode {
     transition: none;
   }
 }
+#linux-log-analysis img {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+}
